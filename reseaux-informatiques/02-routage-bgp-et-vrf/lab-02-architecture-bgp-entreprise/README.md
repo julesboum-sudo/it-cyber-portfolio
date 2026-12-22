@@ -6,7 +6,7 @@
 
 [![Statut](https://img.shields.io/badge/Statut-Valid%C3%A9%20de%20bout%20en%20bout-00A86B?style=for-the-badge)](#validation-terrain)
 [![Routage](https://img.shields.io/badge/BGP-AS%2065400%20%E2%86%94%20AS%2010000-1BA0D7?style=for-the-badge)](#cartographie-du-lab)
-[![Plateforme](https://img.shields.io/badge/Lab-GNS3%20%2F%20Cisco%20IOS-0f2027?style=for-the-badge)](#contenu-du-dossier)
+[![Plateforme](https://img.shields.io/badge/Lab-GNS3%20%2F%20Cisco%20IOS-0f2027?style=for-the-badge)](#cartographie-du-lab)
 
 </div>
 
@@ -30,25 +30,12 @@ Une topologie **12 équipements actifs** (4 routeurs, 8 commutateurs) + terminau
 
 ## Cartographie du lab
 
-### 1. Cartographie logique & plans de contrôle
+Le dossier est organisé pour séparer la lecture rapide, la topologie, l'émulation, les configurations et le rapport complet :
 
 ```text
-                        [ AS 10000 — Opérateur ]
-                   FAI-1 (Lo0: 1.1.1.101) ◄══iBGP══► FAI-2 (Lo0: 1.1.1.102)
-                     │                                        │
-                 eBGP│ (193.0.2.0/24)                 eBGP│ (192.0.3.0/24)
-                     ▼                                        ▼
-                        [ AS 65400 — Entreprise ]
-                  EDGE1 (Lo0: 1.1.1.1)  ◄══iBGP══►  EDGE2 (Lo0: 1.1.1.2)
-                     │  \  PAT (overload)   /  │
-                     │   \   OSPF Area 0   /   │
-                     ▼    ▼               ▼    ▼
-                  CORE1 (1.1.1.11) ◄═Po20 LACP═► CORE2 (1.1.1.12)
-                     │    \               /    │
-                     ▼     ▼             ▼     ▼
-                  DS1 (1.1.1.21)   ◄══Trunk══►  DS2 (1.1.1.22)
-               [VRRP Master 100/120]       [VRRP Master 130/140]
-                  │  │  │  │                  │  │  │  │
-                  ▼  ▼  ▼  ▼                  ▼  ▼  ▼  ▼
-               ACAD1  ACAD2                 ACAD3  ACAD4
-              (V100) (V120)                (V130) (V140)
+lab-04-architecture-bgp-entreprise/
+├── README.md                                        # Synthèse exécutive, architecture et résultats clés
+├── topologie.png                                    # Schéma d'interconnexion et découpage par couches
+├── TPE04.unl                                        # Fichier de topologie d'émulation
+├── Rapport_TPE04_BGP_BOUM_LIKAK_JULES_DAROLD.pdf    # Rapport complet (adressage, captures CLI, annexes A–L)
+└── config/                                          # Configurations extraites des équipements
