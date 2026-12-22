@@ -20,4 +20,4 @@ Conception, déploiement et audit d'une topologie à 5 couches sous **GNS3 / Cis
 
 ## Documents joints
 - Rapport complet : [`Rapport_TPE04_BGP_BOUM_LIKAK_JULES_DAROLD.pdf`](./Rapport_TPE04_BGP_BOUM_LIKAK_JULES_DAROLD.pdf)
-- Schéma : [`topologie.jpg`](./topologie.jpg)
+- Schéma : [`topologie.jpg`](./topologie.png)
