@@ -1,8 +1,8 @@
-# Lab 04 — Architecture réseau hiérarchique interconnectée en BGP (TPE 04)
+# Lab 02 — Architecture réseau hiérarchique interconnectée en BGP 
 
 Conception, déploiement et audit d'une topologie à 5 couches sous **GNS3 / Cisco IOS** reliant un domaine d'entreprise (**AS 65400**) à un domaine opérateur (**AS 10000**) avec redondance interne et externe.
 
-![Topologie du lab BGP](./topologie.jpg)
+![Topologie du lab BGP](./topologie.png)
 
 ## Périmètre technique
 - **Bordure & routage externe :** eBGP et iBGP entre `FAI-1` / `FAI-2` (AS 10000) et `EDGE1` / `EDGE2` (AS 65400), diffusion de route par défaut, traduction **PAT (`overload`)**.
@@ -20,4 +20,4 @@ Conception, déploiement et audit d'une topologie à 5 couches sous **GNS3 / Cis
 
 ## Documents joints
 - Rapport complet : [`Rapport_TPE04_BGP_BOUM_LIKAK_JULES_DAROLD.pdf`](./Rapport_TPE04_BGP_BOUM_LIKAK_JULES_DAROLD.pdf)
-- Schéma : [`topologie.jpg`](./topologie.jpg)
+- Schéma : [`topologie.jpg`](./topologie.png)
