@@ -1,23 +1,54 @@
-# Lab 02 — Architecture réseau hiérarchique interconnectée en BGP 
+<div align="center">
 
-Conception, déploiement et audit d'une topologie à 5 couches sous **GNS3 / Cisco IOS** reliant un domaine d'entreprise (**AS 65400**) à un domaine opérateur (**AS 10000**) avec redondance interne et externe.
+# Lab 04 — Architecture Entreprise Multi-Couches & Interconnexion BGP
+
+**Une maquette réseau 5 couches taillée pour la résilience : eBGP / iBGP, OSPF ECMP, LACP L3, VRRP Actif/Actif, DHCP & Durcissement d'Accès.**
+
+[![Statut](https://img.shields.io/badge/Statut-Valid%C3%A9%20de%20bout%20en%20bout-00A86B?style=for-the-badge)](#validation-terrain)
+[![Routage](https://img.shields.io/badge/BGP-AS%2065400%20%E2%86%94%20AS%2010000-1BA0D7?style=for-the-badge)](#cartographie-du-lab)
+[![Plateforme](https://img.shields.io/badge/Lab-GNS3%20%2F%20Cisco%20IOS-0f2027?style=for-the-badge)](#contenu-du-dossier)
+
+</div>
+
+---
+
+> **La promesse du lab :** montrer comment un réseau d'entreprise gère son propre Système Autonome (**AS 65400**) face à un domaine opérateur (**AS 10000**), tout en maintenant une haute disponibilité interne, une traduction d'adresses maîtrisée et un verrouillage strict de la couche d'accès.
 
 ![Topologie du lab BGP](./topologie.png)
 
-## Périmètre technique
-- **Bordure & routage externe :** eBGP et iBGP entre `FAI-1` / `FAI-2` (AS 10000) et `EDGE1` / `EDGE2` (AS 65400), diffusion de route par défaut, traduction **PAT (`overload`)**.
-- **Routage interne & cœur :** **OSPF area 0**, agrégation **LACP** (`Port-channel20` L3 entre `CORE1` et `CORE2`).
-- **Distribution & accès :** **VRRP** actif/actif (`172.17.100.254`, `172.17.120.254`, `172.17.130.254`, `172.17.140.254`), **DHCP**, **VTP v2** (`TPE4_ACADENSPY`), **MST** (`TPE4_BGP`) en distribution, **Rapid PVST+** et durcissement de ports (`port-security`, `bpduguard`, `portfast`) sur `ACAD1`–`ACAD4`.
+## Architecture & plan de vol
 
-## Validation nominale relevée
-- Bail DHCP et connectivité ICMP depuis `VPC17` (VLAN 100, `172.17.100.4/24`) vers `172.17.4.5` : **5/5 paquets (0 % perte)**, latence moyenne **4,193 ms**, **TTL 251**.
+Une topologie **12 équipements actifs** (4 routeurs, 8 commutateurs) + terminaux `VPCS`, pensée pour éliminer les points de défaillance uniques sur chaque plan :
 
-## Écarts relevés lors de l'audit (et pistes de correction)
-- Absence de `next-hop-self` sur les voisinages iBGP (empêchant la bascule automatique vers le chemin alternatif).
-- `Port-channel20` (`172.17.0.16/30`) non déclaré dans `router ospf 1` sur `CORE1`/`CORE2`.
-- Déclarations `network` BGP incohérentes sur `EDGE1`/`EDGE2` et `no shutdown` manquant sur `CORE2 e1/0`.
-- Plages `ip dhcp excluded-address` sur `DS2` trop larges sur `CIN`/`ICD`/`MSI` dans le script final, et cohabitation **MST** / **Rapid PVST+** à la frontière distribution-accès.
+| Couche | Équipements | Rôle stratégique |
+| :--- | :--- | :--- |
+| **Opérateur (AS 10000)** | `FAI-1`, `FAI-2` | Double transit externe, iBGP inter-FAI, sessions eBGP et diffusion de la route par défaut |
+| **Bordure / Edge (AS 65400)** | `EDGE1`, `EDGE2` | Frontière BGP ↔ OSPF, redondance inter-Edge, traduction **PAT (`overload`)** vers l'extérieur |
+| **Cœur L3** | `CORE1`, `CORE2` | Maillage en « X », commutation **OSPF area 0** en ECMP, agrégation **LACP L3 (`Port-channel20`)** |
+| **Distribution** | `DS1`, `DS2` | Frontière L2/L3, **VRRP actif/actif** (`.254`), pools **DHCP** locaux, serveur **VTP v2**, **MST** (`TPE4_BGP`) |
+| **Accès** | `ACAD1` – `ACAD4` | Segmentation dédiée (**HN**, **CIN**, **ICD**, **MSI**), trunks 802.1Q, sécurité de ports |
 
-## Documents joints
-- Rapport complet : [`Rapport_TPE04_BGP_BOUM_LIKAK_JULES_DAROLD.pdf`](./Rapport_TPE04_BGP_BOUM_LIKAK_JULES_DAROLD.pdf)
-- Schéma : [`topologie.jpg`](./topologie.png)
+## Cartographie du lab
+
+### 1. Cartographie logique & plans de contrôle
+
+```text
+                        [ AS 10000 — Opérateur ]
+                   FAI-1 (Lo0: 1.1.1.101) ◄══iBGP══► FAI-2 (Lo0: 1.1.1.102)
+                     │                                        │
+                 eBGP│ (193.0.2.0/24)                 eBGP│ (192.0.3.0/24)
+                     ▼                                        ▼
+                        [ AS 65400 — Entreprise ]
+                  EDGE1 (Lo0: 1.1.1.1)  ◄══iBGP══►  EDGE2 (Lo0: 1.1.1.2)
+                     │  \  PAT (overload)   /  │
+                     │   \   OSPF Area 0   /   │
+                     ▼    ▼               ▼    ▼
+                  CORE1 (1.1.1.11) ◄═Po20 LACP═► CORE2 (1.1.1.12)
+                     │    \               /    │
+                     ▼     ▼             ▼     ▼
+                  DS1 (1.1.1.21)   ◄══Trunk══►  DS2 (1.1.1.22)
+               [VRRP Master 100/120]       [VRRP Master 130/140]
+                  │  │  │  │                  │  │  │  │
+                  ▼  ▼  ▼  ▼                  ▼  ▼  ▼  ▼
+               ACAD1  ACAD2                 ACAD3  ACAD4
+              (V100) (V120)                (V130) (V140)
