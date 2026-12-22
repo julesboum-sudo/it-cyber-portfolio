@@ -2,44 +2,46 @@
 
 # `it-cyber-portfolio`
 
-**Dépôt de centralisation de mes travaux techniques en réseaux, administration système et cybersécurité.**
+**Là où les topologies prennent vie, où les pannes sont provoquées avant d'être subies, et où chaque paquet laisse une histoire.**
 
-[![Publication](https://img.shields.io/badge/Rythme-1%20lab%20%2F%20semaine-00d2d3?style=for-the-badge)](#%EF%B8%8F-état-d%C3%A9tude-et-publication)
-[![Dépôt](https://img.shields.io/badge/Structure-3%20dossiers%20racines-0f2027?style=for-the-badge)](#%EF%B8%8F-contenu-actuel)
+[![Réseaux](https://img.shields.io/badge/Réseaux-Campus%20%7C%20BGP%20%7C%20MPLS-1BA0D7?style=for-the-badge)](#%EF%B8%8F-ce-qui-va-défiler-ici)
+[![Systèmes](https://img.shields.io/badge/Systèmes-Hardening%20%7C%20Accès%20%7C%20Ops-0f2027?style=for-the-badge)](#%EF%B8%8F-ce-qui-va-défiler-ici)
+[![DFIR & Offensif](https://img.shields.io/badge/Cyber-DFIR%20%7C%20Traces%20%7C%20Audit-EE3124?style=for-the-badge)](#%EF%B8%8F-ce-qui-va-défiler-ici)
 
 </div>
 
 ---
 
-## 🎯 Rôle du dépôt
+> Imagine un terrain d'essai où l'on ne se contente pas de faire tourner un `ping` vert : on coupe un lien en plein trafic, on observe la bascule, on traque ce qui fuit dans les logs et on démonte ce qui semblait « évident ». C'est la promesse de ce dépôt.
 
-`it-cyber-portfolio` regroupe progressivement mes travaux relus et nettoyés afin d'éviter l'éparpillement dans de multiples petits dépôts.
+## ⚡ Ce qui va défiler ici
 
-Ce qui y entre suit une logique simple :
-- **Conserver le périmètre réel** : uniquement ce qui a été vérifié et mis en forme.
-- **Documenter la démarche** : topologie, plan d'adressage, configurations et vérifications lorsque le lab le comporte.
-- **Migrer par étapes** : les anciens dépôts restent accessibles pendant la transition, puis rejoignent ce monorepo après relecture.
+Ce dépôt est un carnet de laboratoire vivant, pensé pour mettre en scène des objets techniques concrets :
 
----
-
-## 🗂️ Contenu actuel
-
-À la racine du dépôt, trois dossiers organisent les travaux :
-
-- `administration-systeme/` — Dossier initialisé pour les travaux système (en cours de remplissage).
-- `hacking-ethique/` — Dossier initialisé pour les travaux de sécurité offensive / analyse (en cours de remplissage).
-- `reseaux-informatiques/` — Contient actuellement le premier lab migré et nettoyé : `lab-01-architecture-3-tiers-mstp-hsrp`.
+- **🌐 Architectures qui refusent de tomber** — Des campus redondants aux cœurs opérateurs multi-sites : plans de contrôle, ingénierie de trafic, doubles accès, segmentation stricte et scénarios de coupure qui séparent la théorie du réel.
+- **🛡️ Défense en profondeur & accès maîtrisés** — Des environnements où l'identité compte autant que l'IP : contrôle d'accès, certificats, supervision qui alerte avant l'utilisateur et scripts qui évitent les gestes manuels risqués.
+- **🔬 Investigation & lecture d'incidents** — Ce que racontent les captures, les anomalies de comportement, les chemins détournés et les traces laissées derrière une action — avec la rigueur de reconstituer *quoi, quand, comment*.
+- **🧩 Bridges entre mondes** — Quand le réseau dialogue avec le code, l'automatisation ou l'embarqué : petits outils de terrain, vérifications reproductibles et retours d'expérience sans filtre marketing.
 
 ---
 
-## 🗓️ État d'avancement et publication
+## 🧭 Trois portes, trois atmosphères
 
-- **Déjà en ligne :** initialisation de l'arborescence et publication de `lab-01-architecture-3-tiers-mstp-hsrp`.
-- **Prochaine étape :** ajout progressif des labs suivants, au rythme d'un lab relu par semaine, après vérification des rapports et retrait des métadonnées internes (comme les `.git` imbriqués).
+| Dossier | L'esprit du lieu | Ce que tu y croiseras |
+| :--- | :--- | :--- |
+| **`reseaux-informatiques/`** | Salle de contrôle & ingénierie de flux | Topologies ambitieuses, redondance, routage exigeant, preuves de convergence *(déjà ouvert avec le premier lab campus)*. |
+| **`administration-systeme/`** | Atelier d'orfèvrerie & hygiène d'OS | Configurations propres, services tenus au cordeau, automatisation pragmatique, garde-fous. |
+| **`hacking-ethique/`** | Chambre d'analyse & loupe forensique | Dissections de trafic, hypothèses d'intrusion, chronologies d'investigation, notes d'audit. |
 
 ---
 
-## 📌 Conventions
+## 🎬 Ce qu'on va regarder sous le capot
 
-- Les dossiers vides ou en attente de migration restent explicitement signalés comme tels.
-- Aucun secret, identifiant réel ou donnée sensible n'est inclus dans les fichiers publiés.
+```text
+  [Un plan ambitieux]
+          │
+          ▼
+  [Une panne provoquée]  ──▶ Lien coupé, route instable, accès contesté
+          │
+          ▼
+  [Une trace à lire]     ──▶ Preuves, angles morts, leçon retenue
