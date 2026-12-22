@@ -1,33 +1,45 @@
 <div align="center">
 
-# IT & Cyber Portfolio
+# `it-cyber-portfolio`
 
-**Architectures Réseaux • Cybersécurité & Investigation Numérique (DFIR) • Administration Système**
+**Dépôt de centralisation de mes travaux techniques en réseaux, administration système et cybersécurité.**
 
-[![Credly](https://img.shields.io/badge/Credly-5%20Badges%20V%C3%A9rifi%C3%A9s-FF6B00?style=for-the-badge&logo=credly&logoColor=white)](https://www.credly.com/users/jules-darold-boum-likak/badges)
-[![Profil](https://img.shields.io/badge/GitHub-julesboum--sudo-0f2027?style=for-the-badge&logo=github)](https://github.com/julesboum-sudo)
-[![Email](https://img.shields.io/badge/Contact-jules.boum%40enspy--uy1.cm-1BA0D7?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jules.boum@enspy-uy1.cm)
+[![Publication](https://img.shields.io/badge/Rythme-1%20lab%20%2F%20semaine-00d2d3?style=for-the-badge)](#%EF%B8%8F-état-d%C3%A9tude-et-publication)
+[![Dépôt](https://img.shields.io/badge/Structure-3%20dossiers%20racines-0f2027?style=for-the-badge)](#%EF%B8%8F-contenu-actuel)
 
 </div>
 
 ---
 
-## 👨‍💻 À propos de l'auteur
+## 🎯 Rôle du dépôt
 
-Je suis **Jules Darold BOUM**, élève-ingénieur en **Cybersécurité & Investigation Numérique (CIN-MSI)** à l'**École Nationale Supérieure Polytechnique de Yaoundé (ENSPY / Polytech)**, administrateur du laboratoire **ACADENSPY** (Cisco Networking Academy) et lauréat du **Concours du Meilleur Administrateur Réseau du Cameroun**.
+`it-cyber-portfolio` regroupe progressivement mes travaux relus et nettoyés afin d'éviter l'éparpillement dans de multiples petits dépôts.
 
-Si mon socle académique est orienté sécurité et investigation, j'ai une affinité particulière pour les **réseaux informatiques** : comprendre finement le routage, la commutation et les flux opérateurs me permet de mieux concevoir, durcir et investiguer les infrastructures.
-
-> **Méthode :** chaque lab publié ici suit une démarche vérifiable — topologie, plan d'adressage, configurations et tests de résilience — au rythme d'un lab relu par semaine.
+Ce qui y entre suit une logique simple :
+- **Conserver le périmètre réel** : uniquement ce qui a été vérifié et mis en forme.
+- **Documenter la démarche** : topologie, plan d'adressage, configurations et vérifications lorsque le lab le comporte.
+- **Migrer par étapes** : les anciens dépôts restent accessibles pendant la transition, puis rejoignent ce monorepo après relecture.
 
 ---
 
-## 🗂️ Architecture du dépôt
+## 🗂️ Contenu actuel
 
-```text
-it-cyber-portfolio/
-├── reseaux-informatiques/
-│   ├── 01-architectures-campus/     # 3-Tiers, MSTP, HSRP/VRRP, LACP, IS-IS, EIGRP (Lab 01 en ligne)
-│   └── ...                          # Routage BGP/VRF & Backbones MPLS L3VPN (migration progressive)
-├── administration-systeme/          # Linux, services, supervision, automatisation
-└── hacking-ethique/                 # Notes offensives, analyses, scripts & DFIR
+À la racine du dépôt, trois dossiers organisent les travaux :
+
+- `administration-systeme/` — Dossier initialisé pour les travaux système (en cours de remplissage).
+- `hacking-ethique/` — Dossier initialisé pour les travaux de sécurité offensive / analyse (en cours de remplissage).
+- `reseaux-informatiques/` — Contient actuellement le premier lab migré et nettoyé : `lab-01-architecture-3-tiers-mstp-hsrp`.
+
+---
+
+## 🗓️ État d'avancement et publication
+
+- **Déjà en ligne :** initialisation de l'arborescence et publication de `lab-01-architecture-3-tiers-mstp-hsrp`.
+- **Prochaine étape :** ajout progressif des labs suivants, au rythme d'un lab relu par semaine, après vérification des rapports et retrait des métadonnées internes (comme les `.git` imbriqués).
+
+---
+
+## 📌 Conventions
+
+- Les dossiers vides ou en attente de migration restent explicitement signalés comme tels.
+- Aucun secret, identifiant réel ou donnée sensible n'est inclus dans les fichiers publiés.
